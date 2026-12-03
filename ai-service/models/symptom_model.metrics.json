@@ -1,0 +1,10 @@
+{
+  "algorithm": "Multinomial Logistic Regression (scikit-learn)",
+  "trainingSamples": 13760,
+  "testSamples": 3440,
+  "features": 91,
+  "classes": 43,
+  "top1Accuracy": 0.94,
+  "top3Accuracy": 0.99,
+  "trainSeconds": 1.0
+}

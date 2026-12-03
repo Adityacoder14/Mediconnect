@@ -1,0 +1,5 @@
+# Optional second OCR engine (large: installs PyTorch, about 2 GB).
+#   pip install -r requirements-easyocr.txt
+# then set OCR_ENGINE=easyocr in ai-service/.env
+-r requirements.txt
+easyocr>=1.7.2

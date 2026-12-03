@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+/* Dark mode is switched by adding the "dark" class on <html> (see ThemeContext) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens
+  - brand: operating-room scrub green, the colour of clinical work
+  - pulse: ECG red, used only for risk, emergencies and abnormal values
+  - night: deep teal surfaces for dark mode
+*/
+@theme {
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-brand-50: #ecf8f5;
+  --color-brand-100: #d2f0e8;
+  --color-brand-200: #a6e0d2;
+  --color-brand-300: #6fc9b6;
+  --color-brand-400: #3aae98;
+  --color-brand-500: #17907c;
+  --color-brand-600: #0f7566;
+  --color-brand-700: #0d5e53;
+  --color-brand-800: #0c4b43;
+  --color-brand-900: #0b3e38;
+  --color-brand-950: #062723;
+
+  --color-pulse-50: #fdf0f0;
+  --color-pulse-100: #fbdede;
+  --color-pulse-200: #f6b9ba;
+  --color-pulse-500: #e5484d;
+  --color-pulse-600: #cc3439;
+  --color-pulse-700: #a8282d;
+
+  --color-paper: #f3f6f6;
+  --color-line: #dfe7e7;
+
+  --color-night-950: #08161a;
+  --color-night-900: #0d1d21;
+  --color-night-800: #13272c;
+  --color-night-700: #1c363c;
+  --color-night-600: #29484f;
+  --color-night-500: #3e6067;
+
+  --animate-bell: bell 0.9s ease-in-out;
+  --animate-trace: trace 2.4s ease-out forwards;
+  --animate-blip: blip 1.6s ease-in-out infinite;
+
+  @keyframes bell {
+    0%, 100% { transform: rotate(0); }
+    15% { transform: rotate(14deg); }
+    30% { transform: rotate(-12deg); }
+    45% { transform: rotate(9deg); }
+    60% { transform: rotate(-6deg); }
+    75% { transform: rotate(3deg); }
+  }
+  @keyframes trace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes blip {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-paper text-slate-800 antialiased dark:bg-night-900 dark:text-slate-200;
+    font-feature-settings: 'ss01';
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator {
+    @apply cursor-pointer dark:invert;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-white dark:border-night-700 dark:bg-night-800;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400
+      transition-colors focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15
+      disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500
+      dark:border-night-600 dark:bg-night-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:disabled:bg-night-800;
+  }
+  .field-error {
+    @apply border-pulse-500 focus:border-pulse-500 focus:ring-pulse-500/15;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
